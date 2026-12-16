@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pertech.com.sa/</loc></url>
+  <url><loc>https://pertech.com.sa/ar/</loc></url>
   <url><loc>https://pertech.com.sa/about-us</loc></url>
+  <url><loc>https://pertech.com.sa/ar/about-us</loc></url>
   <url><loc>https://pertech.com.sa/services</loc></url>
+  <url><loc>https://pertech.com.sa/ar/services</loc></url>
   <url><loc>https://pertech.com.sa/site-works</loc></url>
+  <url><loc>https://pertech.com.sa/ar/site-works</loc></url>
   <url><loc>https://pertech.com.sa/contact-us</loc></url>
+  <url><loc>https://pertech.com.sa/ar/contact-us</loc></url>
 </urlset>
