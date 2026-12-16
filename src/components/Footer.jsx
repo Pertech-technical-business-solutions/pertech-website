@@ -87,8 +87,8 @@ const Footer = () => {
               <h3 className="footer-heading">{t('footer.contact')}</h3>
               <ul className="footer-contact">
                 <li><IoLocationSharp aria-hidden="true" /><span>{t('pages.shared.officeAddress')}</span></li>
-                <li><MdEmail aria-hidden="true" /><a href="mailto:ayyubsayeed@protech-saudi.com">ayyubsayeed@protech-saudi.com</a></li>
-                <li><MdEmail aria-hidden="true" /><a href="mailto:info@protech-saudi.com">info@protech-saudi.com</a></li>
+                <li><MdEmail aria-hidden="true" /><a href="mailto:ayyubsayeed@pertech.com.sa">ayyubsayeed@pertech.com.sa</a></li>
+                <li><MdEmail aria-hidden="true" /><a href="mailto:info@pertech.com.sa">info@pertech.com.sa</a></li>
                 <li><FaPhone aria-hidden="true" /><span>{t('pages.shared.phoneLabel')} <a href="tel:+966572744600" dir="ltr">{primaryPhone}</a></span></li>
                 <li><FaPhone aria-hidden="true" /><span>{t('pages.shared.mobileLabel')} <a href="tel:+966580681213" dir="ltr">{secondaryPhone}</a></span></li>
               </ul>

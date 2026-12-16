@@ -7,8 +7,8 @@ import { IoLocationSharp } from "react-icons/io5";
 import { FaPhone } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 
-const PRIMARY_EMAIL = "ayyubsayeed@protech-saudi.com";
-const INFO_EMAIL = "info@protech-saudi.com";
+const PRIMARY_EMAIL = "ayyubsayeed@pertech.com.sa";
+const INFO_EMAIL = "info@pertech.com.sa";
 
 function ContactUs(props){
 
