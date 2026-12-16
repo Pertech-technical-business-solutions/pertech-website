@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://www.pertech.com.sa",
+  "homepage": "https://pertech.com.sa",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",

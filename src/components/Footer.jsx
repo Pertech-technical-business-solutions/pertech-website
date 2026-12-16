@@ -99,7 +99,7 @@ const Footer = () => {
 
       <div className="footer-bottom">
         <div className="container">
-          © {year} {t('footer.copyright')}: <a href="https://www.pertech.com.sa/">{t('brand.full')}</a>
+          © {year} {t('footer.copyright')}: <a href="https://pertech.com.sa/">{t('brand.full')}</a>
         </div>
       </div>
     </footer>
