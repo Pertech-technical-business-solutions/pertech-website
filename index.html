@@ -2,6 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Old links (/#/services#Plumbing) go to the new address, and visitors who chose Arabic
+      // before get the Arabic home page.
+      (function () {
+        function redirect() {
+          var arabic = false, hash = location.hash, to
+          try { arabic = (localStorage.getItem('pertech-locale') || localStorage.getItem('protech-locale')) === 'ar' } catch (e) { /* storage blocked */ }
+          if (hash.indexOf('#/') === 0) {
+            var parts = hash.replace(/^#\/+/, '').split('#')
+            to = (arabic ? '/ar/' : '/') + parts[0] + location.search + (parts[1] ? '#' + parts[1] : '')
+          } else if (arabic && location.pathname === '/') {
+            to = '/ar/' + location.search + hash
+          }
+          if (!to) return
+          if (to.split(/[?#]/)[0] !== location.pathname) document.documentElement.style.visibility = 'hidden'
+          location.replace(to)
+        }
+        redirect()
+        addEventListener('hashchange', redirect)
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Pertech | Technical Solutions & Business Services</title>
     <meta name="description" content="Pertech Technical Solutions and Business Services Co. — design, build, install and maintain: construction, interior fit-out, MEP, fire safety, ELV and network infrastructure across Saudi Arabia." />
@@ -30,15 +51,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Pages are prebuilt in English. Arabic visitors and old /#/ links would see the wrong text for a
-         moment, so hide it until the app has drawn the right page (class removed in src/main.jsx). -->
-    <style>.prerender-stale #root { visibility: hidden }</style>
-    <script>
-      try {
-        if (location.hash.indexOf('#/') === 0 || (localStorage.getItem('pertech-locale') || localStorage.getItem('protech-locale')) === 'ar')
-          document.documentElement.classList.add('prerender-stale')
-      } catch (e) { /* storage blocked */ }
-    </script>
   </head>
 
   <body>

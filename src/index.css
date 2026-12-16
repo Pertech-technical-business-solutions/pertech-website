@@ -264,11 +264,6 @@ body[dir='rtl'] .page-banner::before {
   user-select: none;
   margin: 0;
 }
-.switch input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
 .switch__track {
   position: relative;
   width: 112px;
@@ -304,10 +299,10 @@ body[dir='rtl'] .page-banner::before {
   box-shadow: 0 6px 14px rgba(240,116,50,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.switch input:checked + .switch__track .switch__thumb { transform: translateX(54px); }
-.switch input:checked + .switch__track .switch__label--en { color: rgba(255,255,255,0.7); }
-.switch input:checked + .switch__track .switch__label--ar { color: #ffffff; }
-.switch input:focus-visible + .switch__track {
+.switch--ar .switch__thumb { transform: translateX(54px); }
+.switch--ar .switch__label--en { color: rgba(255,255,255,0.7); }
+.switch--ar .switch__label--ar { color: #ffffff; }
+.switch:focus-visible .switch__track {
   outline: 2px solid rgba(240,116,50,0.8);
   outline-offset: 3px;
 }

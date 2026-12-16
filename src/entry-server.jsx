@@ -2,18 +2,20 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter, useRoutes } from 'react-router-dom'
 import MyContext from './config/contextFile.jsx'
-import { createTranslator, defaultLocale } from './config/localization'
+import { createTranslator } from './config/localization'
 import routes from './routes.jsx'
 
-export { pages, notFoundPage, pageUrl, SITE_URL } from './config/seo'
+import { ARABIC_BASE, localizedPath } from './config/seo'
+
+export { pages, notFoundPage, pageUrl, localizedPath } from './config/seo'
 
 const Pages = () => useRoutes(routes)
-const t = createTranslator(defaultLocale)
 
-export function render(path) {
+export function render(path, locale) {
+  const isArabic = locale === 'ar'
   return renderToString(
-    <MyContext.Provider value={{ isMobile: false, locale: defaultLocale, setLocale: () => {}, isArabic: false, t }}>
-      <StaticRouter location={path}><Pages /></StaticRouter>
+    <MyContext.Provider value={{ isMobile: false, locale, isArabic, t: createTranslator(locale) }}>
+      <StaticRouter basename={isArabic ? ARABIC_BASE : '/'} location={localizedPath(path, locale)}><Pages /></StaticRouter>
     </MyContext.Provider>
   )
 }

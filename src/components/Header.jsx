@@ -9,6 +9,7 @@ import { localizeDigits } from '../config/localization';
 
 // our context
 import MyContext from '../config/contextFile';
+import { localizedPath } from '../config/seo';
 import BrandLogo from './BrandLogo';
 import './Header.css';
 
@@ -21,10 +22,15 @@ const NAV_ITEMS = [
 ];
 
 const Header = () => {
-  const { locale, setLocale, isArabic, t } = useContext(MyContext);
+  const { locale, isArabic, t } = useContext(MyContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const otherLocale = isArabic ? 'en' : 'ar';
+  // remembered so the home page opens in the visitor's language next time (see index.html)
+  const rememberLocale = () => {
+    try { localStorage.setItem('pertech-locale', otherLocale); } catch { /* storage blocked */ }
+  };
   const primaryPhone = localizeDigits('+966 572744600', locale);
 
   // close the mobile menu whenever the route changes
@@ -61,18 +67,14 @@ const Header = () => {
               <span>{t('header.findUs').replace(':', '')}</span>
             </a>
           </div>
-          <label className="switch" aria-label="Language switch">
-            <input
-              type="checkbox"
-              checked={isArabic}
-              onChange={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
-            />
+          <a className={`switch ${isArabic ? 'switch--ar' : ''}`} href={localizedPath(pathname, otherLocale)}
+            hrefLang={otherLocale} onClick={rememberLocale} aria-label={isArabic ? 'English' : 'العربية'}>
             <span className="switch__track">
               <span className="switch__label switch__label--en">EN</span>
               <span className="switch__label switch__label--ar">عربي</span>
               <span className="switch__thumb" />
             </span>
-          </label>
+          </a>
         </div>
       </div>
 

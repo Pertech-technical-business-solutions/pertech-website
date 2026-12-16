@@ -1,5 +1,6 @@
 // Address, title and description of every page. Used by the browser (src/App.jsx) and by
-// scripts/prerender.js, which writes one HTML file per page plus sitemap.xml.
+// scripts/prerender.js, which writes one HTML file per page and language plus sitemap.xml.
+// English pages live at /services, Arabic ones at /ar/services (Arabic home: /ar/).
 export const SITE_URL = 'https://pertech.com.sa';
 
 export const pages = {
@@ -60,4 +61,9 @@ export const notFoundPage = {
   ar: { title: 'الصفحة غير موجودة | بيرتيك', description: 'هذه الصفحة غير موجودة أو تم نقلها.' },
 };
 
-export const pageUrl = (path) => SITE_URL + path;
+export const ARABIC_BASE = '/ar/';
+
+// the address decides the language
+export const localeFromPath = (pathname) => (/^\/ar(\/|$)/.test(pathname) ? 'ar' : 'en');
+export const localizedPath = (path, locale) => (locale === 'ar' ? '/ar' + path : path);
+export const pageUrl = (path, locale) => SITE_URL + localizedPath(path, locale);

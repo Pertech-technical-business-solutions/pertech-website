@@ -40,7 +40,7 @@ function PageMeta() {
     const { title, description } = (page || notFoundPage)[locale] || (page || notFoundPage).en
     document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-    if (page) document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl(pathname))
+    if (page) document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl(pathname, locale))
   }, [pathname, locale])
   return null
 }
