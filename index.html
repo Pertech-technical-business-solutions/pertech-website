@@ -30,6 +30,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Raleway:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Pages are prebuilt in English. Arabic visitors and old /#/ links would see the wrong text for a
+         moment, so hide it until the app has drawn the right page (class removed in src/main.jsx). -->
+    <style>.prerender-stale #root { visibility: hidden }</style>
+    <script>
+      try {
+        if (location.hash.indexOf('#/') === 0 || (localStorage.getItem('pertech-locale') || localStorage.getItem('protech-locale')) === 'ar')
+          document.documentElement.classList.add('prerender-stale')
+      } catch (e) { /* storage blocked */ }
+    </script>
   </head>
 
   <body>

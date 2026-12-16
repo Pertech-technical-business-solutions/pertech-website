@@ -1,0 +1,63 @@
+// Address, title and description of every page. Used by the browser (src/App.jsx) and by
+// scripts/prerender.js, which writes one HTML file per page plus sitemap.xml.
+export const SITE_URL = 'https://pertech.com.sa';
+
+export const pages = {
+  '/': {
+    en: {
+      title: 'Pertech | Construction, MEP & Fit-Out Contractor in Riyadh',
+      description: 'Pertech designs, builds, installs and maintains: construction, interior fit-out, MEP, fire safety, ELV and network infrastructure across Saudi Arabia.',
+    },
+    ar: {
+      title: 'بيرتيك | مقاولات وتشطيبات وأعمال كهروميكانيكية في الرياض',
+      description: 'بيرتيك للحلول التقنية وخدمات الأعمال: تصميم وبناء وتركيب وصيانة في جميع أنحاء المملكة العربية السعودية.',
+    },
+  },
+  '/about-us': {
+    en: {
+      title: 'About Us | Pertech Technical Solutions, Riyadh',
+      description: 'Meet Pertech: architects and civil, structural, mechanical and electrical engineers delivering construction, interior and MEP projects in Saudi Arabia.',
+    },
+    ar: {
+      title: 'من نحن | بيرتيك للحلول التقنية، الرياض',
+      description: 'تعرّف على بيرتيك: مهندسون معماريون ومدنيون وإنشائيون وميكانيكيون وكهربائيون ينفذون المشاريع في المملكة العربية السعودية.',
+    },
+  },
+  '/services': {
+    en: {
+      title: 'Services: Construction, MEP, Fire Safety & ELV | Pertech',
+      description: 'Construction, interior design and fit-out, HVAC and MEP, fire alarm and smoke control, plumbing, electrical, CCTV, ELV and telecom towers in Saudi Arabia.',
+    },
+    ar: {
+      title: 'خدماتنا: البناء والكهروميكانيك والسلامة من الحريق | بيرتيك',
+      description: 'خدمات البناء والتصميم الداخلي والتكييف وإنذار الحريق والسباكة والكهرباء وأنظمة الجهد المنخفض وأبراج الاتصالات في السعودية.',
+    },
+  },
+  '/site-works': {
+    en: {
+      title: 'Site Works & Project Photos | Pertech',
+      description: 'Photos and videos from Pertech project sites in Saudi Arabia. See our work on the ground.',
+    },
+    ar: {
+      title: 'مشاريعنا وصور من مواقع العمل | بيرتيك',
+      description: 'صور ومقاطع فيديو من مواقع مشاريع بيرتيك في المملكة العربية السعودية.',
+    },
+  },
+  '/contact-us': {
+    en: {
+      title: 'Contact Pertech | Get a Quotation in Riyadh',
+      description: 'Contact Pertech in Al Malaz, Riyadh for a quotation on construction, fit-out or MEP work. Call +966 57 274 4600 or send us a message.',
+    },
+    ar: {
+      title: 'تواصل مع بيرتيك | احصل على عرض سعر في الرياض',
+      description: 'تواصل مع بيرتيك في حي الملز بالرياض للحصول على عرض سعر لأعمال البناء والتشطيب والأعمال الكهروميكانيكية.',
+    },
+  },
+};
+
+export const notFoundPage = {
+  en: { title: 'Page not found | Pertech', description: 'This page does not exist or has moved.' },
+  ar: { title: 'الصفحة غير موجودة | بيرتيك', description: 'هذه الصفحة غير موجودة أو تم نقلها.' },
+};
+
+export const pageUrl = (path) => SITE_URL + path;

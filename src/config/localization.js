@@ -85,6 +85,10 @@ const translations = {
       }
     },
     pages: {
+      notFound: {
+        title: 'Page not found',
+        body: 'This page does not exist or has moved.'
+      },
       about: {
         banner: 'About Us',
         title: 'About Pertech',
@@ -376,6 +380,10 @@ const translations = {
       }
     },
     pages: {
+      notFound: {
+        title: 'الصفحة غير موجودة',
+        body: 'هذه الصفحة غير موجودة أو تم نقلها.'
+      },
       about: {
         banner: 'من نحن',
         title: 'نبذة عن بيرتيك',

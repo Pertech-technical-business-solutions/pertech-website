@@ -1,20 +1,10 @@
 import { StrictMode, useState, useEffect, useMemo } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import './pages/pages.css'
 
-import { createHashRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
-
-// common components
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
-
-// pages:
-import Home from "./pages/home/index.jsx"
-import ContactUs from './pages/contactUs/index.jsx';
-import AboutUs from './pages/aboutUs/index.jsx';
-import ServicesPage from './pages/services/index.jsx';
-import SiteWorksPage from './pages/siteWorks/index.jsx';
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import routes from "./routes.jsx";
 
 // other stuff
 import MyContext from "./config/contextFile.jsx"
@@ -37,41 +27,23 @@ if (readStoredLocale() === 'ar') {
   if (bootstrapCss) bootstrapCss.href = bootstrapCss.href.replace('bootstrap.min.css', 'bootstrap.rtl.min.css')
 }
 
-// as we require Header and Footer in every page and we dont wish to recreate them,
-// we could introduce our layout component like this:
-function Layout(props){
-    return (
-      <>
-        <ScrollToTop />
-        <Header />
-          <main><Outlet /></main> {/* basically the routes as child here */}
-        <Footer />
-      </>
-    );
+// Tidy the address before the router reads it:
+// - old links (/#/services#Plumbing) go to the new address (/services#Plumbing)
+// - /services/ and /services.html become /services
+const isOldLink = () => window.location.hash.startsWith('#/')
+const newAddress = () => {
+  const [path, section] = window.location.hash.replace(/^#\/+/, '').split('#')
+  return '/' + path + window.location.search + (section ? '#' + section : '')
 }
-
-// setting up the routes for the web-app with a layout component:
-const pertechRouter = createHashRouter(
-  [
-  {
-    element: <Layout />, // every route will follow this layout
-    children:[
-      {path:"/",element: <Home />},
-      {path:"/contact-us", element: <ContactUs />},
-      {path:"/about-us", element: <AboutUs />},
-      {path:"/services", element: <ServicesPage />},
-      {path:"/site-works", element: <SiteWorksPage />},
-    ]
-  }
-]
-)
-
-// scroll to top on route change (hash links to a section are handled by HashLink)
-function ScrollToTop() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname, hash])
-  return null
+if (isOldLink()) window.history.replaceState(null, '', newAddress())
+const cleanPath = window.location.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/'
+if (cleanPath !== window.location.pathname) {
+  window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash)
 }
+// an old link opened while the site is already open only changes the hash
+window.addEventListener('hashchange', () => { if (isOldLink()) window.location.replace(newAddress()) })
+
+const pertechRouter = createBrowserRouter(routes)
 
 const MyApp = props => {
     // More comprehensive mobile detection that covers all phone sizes including large phones like iPhone 16 Pro Max
@@ -96,6 +68,7 @@ const MyApp = props => {
     // Load Tidio once on mount. By this point document.tidioChatLang is already
     // set (below), so Tidio picks up the correct language on first execution.
     useEffect(() => {
+      document.documentElement.classList.remove('prerender-stale') // see index.html
       document.documentElement.lang = locale
       document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
       document.body.dir = locale === 'ar' ? 'rtl' : 'ltr'
@@ -126,8 +99,15 @@ const MyApp = props => {
   );
 }
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
     <MyApp />
-  </StrictMode>,
+  </StrictMode>
 )
+// Reuse the prerendered HTML when it is this page in English, otherwise render from scratch.
+if (root.dataset.prerendered === window.location.pathname && (readStoredLocale() || defaultLocale) === defaultLocale) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

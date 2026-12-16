@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import MyContext from "../../config/contextFile"
 
-import { HashLink } from 'react-router-hash-link'; // this is for navigating into a specific div (we need it as we used hashrouter!)
+import { HashLink } from 'react-router-hash-link'; // this is for navigating into a specific div
 
 import { FaAnglesRight, FaAnglesLeft } from "react-icons/fa6";
 
