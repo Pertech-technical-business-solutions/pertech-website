@@ -21,7 +21,7 @@ function AboutUs(props){
                             <p className="body-copy mb-0">{t('pages.about.body1')}</p>
                         </div>
                         <div className="col-12 col-lg-6">
-                            <img className="about-img" src="/aboutPage/engineer.png" alt="engineer" loading="lazy" />
+                            <img className="about-img" src="/aboutPage/engineer.png" alt={t('pages.about.imageAlt')} loading="lazy" />
                         </div>
                     </div>
                     <div className="about-callout">

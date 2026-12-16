@@ -37,6 +37,7 @@ const translations = {
         welcome: 'Welcome to',
         brandPro: 'PER',
         brandTech: 'TECH',
+        what: 'Construction, Fit-Out & MEP Contractor in Riyadh',
         subtitle: 'Design, Build, Install & Maintain',
         about: 'ABOUT US',
         services: 'SERVICES'
@@ -92,6 +93,7 @@ const translations = {
       about: {
         banner: 'About Us',
         title: 'About Pertech',
+        imageAlt: 'Worker in a yellow safety helmet',
         subtitle: 'know more about us',
         body1: 'Pertech is empowered with the finest fleet of Architects, Civil, Structural, Mechanical & Electrical Engineers as the stamp of distinctive genius for clarity and precision in the projects we execute. The combination of the wide range of knowledge and experience in this field allows us for creative and practical engineering solutions and implementations. We have grown exponentially and have always maintained commitment to provide the best craftsmanship and level of expertise to meet our client\'s requirements. All disciplines are housed and managed within a single company in order to maximize coordination, communication and efficiency. This all creates a truly legitimate MEP construction and service company.',
         body2: 'Pertech was formed with one visionary mind set to allow property owners, developers, architects and general contractors to deliver a competitive edge for their projects. Pertech provides a complete range of Interior Design, Fitout Works and Electro Mechanical services though highly experienced Engineering & Project Management team fully complying to time, cost and quality requirements of projects.'
@@ -332,6 +334,7 @@ const translations = {
         welcome: 'مرحبًا بكم في',
         brandPro: 'بير',
         brandTech: 'تيك',
+        what: 'مقاولات وتشطيبات وأعمال كهروميكانيكية في الرياض',
         subtitle: 'تصميم، تنفيذ، تركيب وصيانة',
         about: 'من نحن',
         services: 'الخدمات'
@@ -387,6 +390,7 @@ const translations = {
       about: {
         banner: 'من نحن',
         title: 'نبذة عن بيرتيك',
+        imageAlt: 'عامل يرتدي خوذة سلامة صفراء',
         subtitle: 'تعرف علينا أكثر',
         body1: 'تضم بيرتيك فريقًا متميزًا من المهندسين المعماريين والمدنيين والإنشائيين والميكانيكيين والكهربائيين، مما يتيح لنا تقديم حلول هندسية عملية ومبتكرة تتوافق مع متطلبات السوق السعودي. تُدار جميع التخصصات داخليًا لزيادة التنسيق والكفاءة في التنفيذ.',
         body2: 'تأسست بيرتيك برؤية واحدة لتمكين أصحاب المشاريع من تحقيق جودة تنفيذ وفعالية في التكلفة. نقدم خدمات التصميم الداخلي، التشطيبات، والأعمال الميكانيكية والكهربائية عبر فريق ذو خبرة، مع الالتزام بالمواعيد ومعايير الجودة.'

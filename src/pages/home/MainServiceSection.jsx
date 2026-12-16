@@ -52,7 +52,7 @@ const Services = () => {
           </div>
 
           <div className="col-12 col-lg-5 d-none d-md-flex justify-content-center">
-            <img className="main-service__img" src="/mainServiceSection/mainImage.png" alt="construction" loading="lazy" />
+            <img className="main-service__img" src="/mainServiceSection/mainImage.png" alt={t('home.main.construction.title')} loading="lazy" />
           </div>
         </div>
       </div>

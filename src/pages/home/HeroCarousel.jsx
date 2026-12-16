@@ -28,7 +28,10 @@ const Carousel = () => {
           <div className="hero__content">
             <p className="hero__welcome">{t('home.hero.welcome')}</p>
             <h1 className="hero__brand">
-              <span className="text-theme">{t('home.hero.brandPro')}</span>{t('home.hero.brandTech')}
+              <span className="hero__brand-name">
+                <span className="text-theme">{t('home.hero.brandPro')}</span>{t('home.hero.brandTech')}
+              </span>{' '}
+              <span className="hero__what">{t('home.hero.what')}</span>
             </h1>
             <p className="hero__subtitle">{t('home.hero.subtitle')}</p>
             <div className="hero__actions">

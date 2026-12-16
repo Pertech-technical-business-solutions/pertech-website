@@ -67,3 +67,28 @@ export const ARABIC_BASE = '/ar/';
 export const localeFromPath = (pathname) => (/^\/ar(\/|$)/.test(pathname) ? 'ar' : 'en');
 export const localizedPath = (path, locale) => (locale === 'ar' ? '/ar' + path : path);
 export const pageUrl = (path, locale) => SITE_URL + localizedPath(path, locale);
+
+// Company details in the format Google reads directly (schema.org). Keep the name, address and
+// phone the same as on the Google Business Profile.
+export const companyData = (locale) => ({
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': `${SITE_URL}/#company`,
+  name: 'Pertech Technical Solutions & Business Services',
+  alternateName: ['Pertech', 'بيرتيك', 'بيرتيك للحلول التقنية وخدمات الأعمال'],
+  description: pages['/'][locale].description,
+  url: pageUrl('/', locale),
+  logo: `${SITE_URL}/brand/favicon-512.png`,
+  image: `${SITE_URL}/brand/og-image.jpg`,
+  telephone: '+966572744600',
+  email: 'info@pertech.com.sa',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Office 08, 1st Floor, Building 7021, Abdullah Al-Hamadhani St, Al Malaz',
+    addressLocality: 'Riyadh',
+    postalCode: '12836',
+    addressCountry: 'SA',
+  },
+  hasMap: 'https://maps.app.goo.gl/Ngp9yrfrA1Yjmaxw7',
+  areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+});

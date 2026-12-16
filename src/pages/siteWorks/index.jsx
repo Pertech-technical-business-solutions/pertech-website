@@ -1,27 +1,31 @@
 import { useContext } from "react";
 import PageBanner from "../../components/PageBanner";
 
-import allFiles from "./nameOfFiles" // name of all the files we want to display here
+import gallery, { descriptions } from "./gallery" // all the photos and videos we want to display here
 import MyContext from "../../config/contextFile";
 
+const FOLDER = "/siteWorksPage/";
 
-function divideArray(arr) { // dividing an array into subarrays
-    const n = arr.length;
-    const partSize = Math.floor(n / 3);
-    const remainder = n % 3;
-
-    // Determine the split points
-    const part1 = arr.slice(0, partSize + (remainder > 0 ? 1 : 0));
-    const part2 = arr.slice(partSize + (remainder > 1 ? 1 : 0), 2 * partSize + (remainder > 1 ? 1 : 0));
-    const part3 = arr.slice(2 * partSize + (remainder > 2 ? 1 : 0));
-
-    return [part1, part2, part3];
+// split the list into 3 columns of (nearly) equal length
+function divideArray(arr) {
+    const size = Math.ceil(arr.length / 3);
+    return [arr.slice(0, size), arr.slice(size, 2 * size), arr.slice(2 * size)];
 }
 
+function GalleryItem({ item: [file, description, width, height], locale }) {
+    const text = descriptions[description][locale];
+    const src = FOLDER + encodeURIComponent(file);
+    if (file.endsWith(".mp4")) {
+        // nothing but the poster is downloaded until the visitor presses play
+        return <video className="gallery-item" controls muted playsInline loop preload="none"
+            src={src} poster={`${FOLDER}posters/${encodeURIComponent(file.replace(/mp4$/, "jpg"))}`}
+            width={width} height={height} aria-label={text} />;
+    }
+    return <img className="gallery-item" loading="lazy" src={src} width={width} height={height} alt={text} />;
+}
 
-export default function SiteWorksPage(props){
-    const { t } = useContext(MyContext);
-    let allFileNamesInChunks = divideArray(allFiles); // we need to divide this array into 3 chunks
+export default function SiteWorksPage(){
+    const { t, locale } = useContext(MyContext);
 
     return (
         <div>
@@ -35,15 +39,9 @@ export default function SiteWorksPage(props){
                         <div className="title-bar" />
                     </div>
                     <div className="row g-3">
-                        {allFileNamesInChunks.map((column, colIdx) =>
+                        {divideArray(gallery).map((column, colIdx) =>
                             <div className="col-12 col-md-6 col-lg-4 d-flex flex-column gap-3" key={colIdx}>
-                                {column.map(filename =>
-                                    filename.endsWith(".mp4")
-                                        ? <video key={filename} className="gallery-item" muted playsInline autoPlay loop
-                                            preload="metadata" src={`/siteWorksPage/${filename}`} />
-                                        : <img key={filename} className="gallery-item" loading="lazy"
-                                            src={`/siteWorksPage/${filename}`} alt="our work image" />
-                                )}
+                                {column.map(item => <GalleryItem key={item[0]} item={item} locale={locale} />)}
                             </div>
                         )}
                     </div>
