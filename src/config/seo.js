@@ -92,3 +92,15 @@ export const companyData = (locale) => ({
   hasMap: 'https://maps.app.goo.gl/Ngp9yrfrA1Yjmaxw7',
   areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
 });
+
+// The site's name as Google shows it above each search result (home pages only).
+export const websiteData = (locale) => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: 'Pertech',
+  alternateName: ['Pertech Technical Solutions & Business Services', 'بيرتيك', 'pertech.com.sa'],
+  url: pageUrl('/', locale),
+  inLanguage: locale,
+  publisher: { '@id': `${SITE_URL}/#company` },
+});

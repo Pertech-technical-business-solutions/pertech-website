@@ -1,7 +1,7 @@
 // Runs after `vite build`: writes a real HTML file for every page in both languages (GitHub Pages
 // serves services.html at /services and ar/services.html at /ar/services), plus 404.html and sitemap.xml.
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
-import { render, pages, notFoundPage, pageUrl, localizedPath, companyData } from '../dist-ssr/entry-server.js'
+import { render, pages, notFoundPage, pageUrl, localizedPath, companyData, websiteData } from '../dist-ssr/entry-server.js'
 
 const template = readFileSync('dist/index.html', 'utf8')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -23,8 +23,9 @@ function buildPage(path, locale, { title, description }, { indexable = true } = 
   html = replaceOnce(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}" />`)
   html = replaceOnce(html, /<meta property="og:url"[^>]*>/, indexable ? `<meta property="og:url" content="${url}" />` : '')
   html = replaceOnce(html, /<link rel="canonical"[^>]*>/, indexable ? `<link rel="canonical" href="${url}" />${alternates}` : '<meta name="robots" content="noindex" />')
-  if (path === '/' || path === '/contact-us') {
-    const json = JSON.stringify(companyData(locale)).replace(/</g, '\\u003c')
+  const data = path === '/' ? [websiteData(locale), companyData(locale)] : path === '/contact-us' ? [companyData(locale)] : []
+  for (const item of data) {
+    const json = JSON.stringify(item).replace(/</g, '\\u003c')
     html = replaceOnce(html, /<\/head>/, `  <script type="application/ld+json">${json}</script>\n  </head>`)
   }
   if (locale === 'ar') {

@@ -7,7 +7,7 @@ import routes from './routes.jsx'
 
 import { ARABIC_BASE, localizedPath } from './config/seo'
 
-export { pages, notFoundPage, pageUrl, localizedPath, companyData } from './config/seo'
+export { pages, notFoundPage, pageUrl, localizedPath, companyData, websiteData } from './config/seo'
 
 const Pages = () => useRoutes(routes)
 
